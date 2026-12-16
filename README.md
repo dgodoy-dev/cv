@@ -6,7 +6,7 @@
 ![Ultralytics](https://img.shields.io/badge/Ultralytics-YOLO26-111827?style=flat)
 ![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat)
 
-A collection of practical computer vision use cases built with different detections models like **YOLO26 (Ultralytics)** and **RF-DETR (Roboflow)**, **OpenCV**, and **Supervision**. This repository is structured as a growing set of self-contained examples, ranging from simple image inference to complex real-time video analytics.
+A collection of practical computer vision use cases built with different detection models like **YOLO26 (Ultralytics)** and **RF-DETR (Roboflow)**, **OpenCV**, and **Supervision**. This repository is structured as a growing set of self-contained examples, ranging from simple image inference to complex real-time video analytics.
 
 ---
 
@@ -18,15 +18,15 @@ A collection of practical computer vision use cases built with different detecti
     <th width="50%">Vehicle Speed Estimation (03)</th>
   </tr>
   <tr>
-    <td><img src="docs/demo_opencv.png" width="100%"></td>
-    <td><img src="docs/demo_speed_estimation.gif" width="100%"></td>
+    <td><img src="docs/demo_opencv.jpg" width="100%"></td>
+    <td><img src="docs/demo_speed_estimation.webp" width="100%"></td>
   </tr>
   <tr>
     <th>Pose-Based Repetition Counter (05)</th>
     <th></th>
   </tr>
   <tr>
-    <td><img src="docs/demo_pose_counting.gif" width="100%"></td>
+    <td><img src="docs/demo_pose_counting.webp" width="100%"></td>
     <td></td>
   </tr>
 </table>
@@ -79,19 +79,13 @@ A collection of practical computer vision use cases built with different detecti
 
 ---
 
-### `02` — Video Object Tracking *(coming soon)*
-
-> Assign persistent IDs to detected objects across frames using YOLO's built-in tracker.
-
----
-
 ### `03` — Video Speed Estimation
 
 > Estimate the real-world speed of detected vehicles across frames using perspective transformation and ByteTrack.
 
 | Script | Description |
 |---|---|
-| `main.py` | Runs RF-DETR inference on a traffic video, tracks vehicles with ByteTrack, applies a perspective transform to convert pixel movement into real-world distance, and annotates each vehicle with its estimated speed (km/h) colour-coded by range |
+| `main.py` | Runs RF-DETR inference on a traffic video, tracks vehicles with ByteTrack, applies a perspective transform to convert pixel movement into real-world distance, and annotates each vehicle with its estimated speed (km/h) colour-coded by range. Detections the tracker has not confirmed yet are skipped, so every speed comes from a single vehicle's history |
 | `ViewTransformer.py` | Utility class that wraps OpenCV's `getPerspectiveTransform` to map pixel coordinates to a top-down metric plane |
 | `utils.py` | Argument parsing, EMA speed smoothing, and speed-range colour selector |
 | `video_downloader.py` | Helper to download a sample video asset via Supervision |
@@ -105,12 +99,6 @@ python 03-speed-estimation/main.py \
   -s assets/videos/<your_video>.mp4 \
   -t outputs/<your_video>_processed.mp4
 ```
-
----
-
-### `04` — Speed Estimation (Source-Agnostic) *(in progress)*
-
-> A variant of use case `03` designed to work with any video source, with an automatic perspective transform determination step.
 
 ---
 
@@ -150,7 +138,7 @@ python 05-pose-estimation-reps-counter/pythonic_main.py
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/dgodoy-dev/computer-vision.git
+git clone https://github.com/h0l0n/computer-vision.git
 cd computer-vision
 ```
 
@@ -167,11 +155,13 @@ source .venv-cv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Download or place your YOLO model
+### 4. Get the models
 
-The scripts use a pre-trained `yolo26n.pt` model. Place the one downloaded automatically from Ultralytics inside the `models/` folder:
+- **Use cases `00` and `01`** load `models/yolo26n.pt`. Download the pre-trained weights from Ultralytics and place them in `models/`.
+- **Use case `03`** downloads `rfdetr-small` automatically through Roboflow Inference on the first run.
+- **Use case `05`** loads `yolo26s-pose.pt`; Ultralytics downloads it into the project root on the first run.
 
-Or swap it for any standard Ultralytics model by updating the model path in each script.
+Weights are not tracked by git (`*.pt` is ignored). You can swap them for any other Ultralytics model by changing the model path in each script.
 
 ### 5. Add your media files
 
@@ -226,7 +216,7 @@ python 05-pose-estimation-reps-counter/pythonic_main.py
 ## 📁 Project Structure
 
 ```
-cv/
+computer-vision/
 ├── 00-img-object-detection/        # static image detection
 │   ├── open_cv_annotation.py
 │   └── supervision_annotation.py
@@ -235,14 +225,11 @@ cv/
 │   ├── car-count-per-frame.py
 │   ├── show_car_counts.py
 │   └── show_counts_per_class_data.py
-├── 02-video-object-tracking/       # coming soon
 ├── 03-speed-estimation/            # vehicle speed estimation via perspective transform
 │   ├── main.py
 │   ├── ViewTransformer.py
 │   ├── utils.py
 │   └── video_downloader.py
-├── 04-speed-estimation-with-to-determine/  # source-agnostic speed estimation (in progress)
-│   └── main.py
 ├── 05-pose-estimation-reps-counter/      # pose-based repetition counter
 │   ├── simpler_main.py
 │   ├── pythonic_main.py
@@ -269,8 +256,10 @@ cv/
 │       └── counts_per_class_and_frame.pt
 │
 ├── runs/                           # YOLO auto-generated inference logs
+├── docs/                           # demo images and animations used in this README
 ├── .gitignore
 ├── requirements.txt
+├── LICENSE
 └── README.md
 ```
 
@@ -282,9 +271,9 @@ cv/
 |---|---|---|
 | 00 | Image Object Detection | ✅ Done |
 | 01 | Video Object Detection & Counting | ✅ Done |
-| 02 | Video Object Tracking | 🔜 Coming soon |
+| 02 | Video Object Tracking | 🔜 Planned |
 | 03 | Video Speed Estimation | ✅ Done |
-| 04 | Speed Estimation (source-agnostic) | 🚧 In progress |
+| 04 | Speed Estimation (any camera, automatic perspective) | 🔜 Planned |
 | 05 | Pose-Based Repetition Counter | ✅ Done |
 
 ---

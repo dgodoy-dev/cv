@@ -30,3 +30,6 @@ outputs/counts/*
 # videos anywhere
 *.mp4
 *.avi
+
+# model weights downloaded by Ultralytics into the project root
+*.pt
