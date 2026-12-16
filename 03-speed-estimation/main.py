@@ -98,6 +98,9 @@ if __name__ == "__main__":
             detections = detections[polygon_zone.trigger(detections)]
 
             detections = tracker.update(detections=detections)
+            # Drop detections the tracker has not confirmed yet (tracker_id == -1):
+            # they would all share one coordinate history and produce absurd speeds
+            detections = detections[detections.tracker_id != -1]
 
             # --- COORDINATE TRANSFORMATION ---
             points = detections.get_anchors_coordinates(

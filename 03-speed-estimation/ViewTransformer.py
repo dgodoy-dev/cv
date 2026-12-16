@@ -9,6 +9,9 @@ class ViewTransformer:
         self.m = cv2.getPerspectiveTransform(self.source_view, self.target_view)
 
     def transform_points(self, points: np.ndarray):
+        # cv2.perspectiveTransform returns None for an empty input
+        if points.size == 0:
+            return points.reshape(-1, 2)
         reshaped_points = points.reshape(-1, 1, 2)  # opencv required shape
         transformed_points = cv2.perspectiveTransform(reshaped_points, self.m)
         return transformed_points.reshape(-1, 2)
