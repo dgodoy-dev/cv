@@ -61,6 +61,7 @@ if __name__ == "__main__":
         text_thickness=thickness,
         text_position=sv.Position.BOTTOM_CENTER,
         color=SPEED_PALETTE,
+        text_color=sv.Color.BLACK,  # readable on every palette colour, white included
     )
     trace_annotator = sv.TraceAnnotator(
         thickness=thickness,
